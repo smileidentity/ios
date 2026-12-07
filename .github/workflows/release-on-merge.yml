@@ -109,7 +109,7 @@ jobs:
           done
 
       - name: Create GitHub release
-        uses: softprops/action-gh-release@8a0cd651e5b2365bd640854a3fa5dfc70e4875f3 # v3.0.4
+        uses: softprops/action-gh-release@88b783939ccdbabad21b9a37510aed7fad5f2e60 # v3.0.5
         env:
           GITHUB_TOKEN: ${{ secrets.GH_PAT }}
         with:
@@ -124,7 +124,7 @@ jobs:
             artifacts/*.zip.sha256
 
       - name: Setup Ruby and CocoaPods
-        uses: ruby/setup-ruby@145243922b4465b78e04dd66294782c7de45901f # v1
+        uses: ruby/setup-ruby@dded702b094698505298fa97dd589e6cd7f0db38 # v1
         with:
           ruby-version: "3.2"
           bundler-cache: false
