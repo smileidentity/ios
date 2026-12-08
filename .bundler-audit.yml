@@ -1,0 +1,4 @@
+---
+ignore:
+  # activesupport is build tooling only; CocoaPods (incl. 1.17.0) caps it below 8, the first fixed line. Re-check when CocoaPods allows 8.
+  - GHSA-8474-xrp6-wh69

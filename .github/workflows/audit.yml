@@ -5,6 +5,7 @@ on:
     paths:
       - 'Gemfile'
       - 'Gemfile.lock'
+      - '.bundler-audit.yml'
   workflow_dispatch:
   schedule:
     - cron: '0 9 * * *'
