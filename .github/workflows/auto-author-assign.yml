@@ -1,7 +1,11 @@
 name: Auto author assign
 
+# pull_request, not pull_request_target: GitHub blocks pull_request_target on public
+# repositories by default, which made every run end in startup_failure. A branch in this
+# repository gets a token that can write to pull requests; a fork's is read-only, and its
+# author can't be assigned anyway unless they are a collaborator, so forks are skipped.
 on:
-  pull_request_target:
+  pull_request:
     types: [opened, reopened]
 
 permissions:
@@ -9,4 +13,5 @@ permissions:
 
 jobs:
   assign:
+    if: github.event.pull_request.head.repo.full_name == github.repository
     uses: smileidentity/central-workflows/.github/workflows/auto-author-assign.yml@e04941c6757ab31f0e5de5195a264530e8c373d0 # v1
